@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: medphys-api
+    runtime: python
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://YOUR-SITE.example.com,http://localhost:5173
